@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manta Digital Store - Premium & Trusted</title>
+    <style>
+        :root {
+            --card-bg: rgba(15, 15, 25, 0.75);
+            --accent-color: #00d2ff;
+            --accent-hover: #00b4d8;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #050508;
+            color: var(--text-color);
+        }
+
+        /* --- FOTO BACKGROUND STYLE --- */
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('manta.png');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            filter: brightness(35%);
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #00d2ff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(0, 210, 255, 0.4);
+        }
+
+        header p {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+        }
+
+        /* --- PRICING SECTION --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+            justify-content: center;
+        }
+
+        .price-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.25);
+        }
+
+        .price-card.featured {
+            border-color: #a855f7;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(to right, #a855f7, #00d2ff);
+            color: #fff;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .plan-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #d1d5db;
+            font-weight: normal;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 35px;
+        }
+
+        .features-list li {
+            margin-bottom: 12px;
+            color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: #00e676;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        .cta-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            position: relative;
+            z-index: 30;
+            transition: all 0.2s;
+            margin-top: auto;
+        }
+
+        .price-card.featured .cta-btn {
+            background: linear-gradient(to right, #00d2ff, #a855f7);
+            color: #fff;
+        }
+
+        .cta-btn:hover {
+            opacity: 0.95;
+            transform: scale(1.02);
+        }
+
+        /* --- TESTIMONI & RATING SECTION --- */
+        .testi-section {
+            background-color: rgba(20, 20, 35, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px 25px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+        }
+
+        .testi-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .rating-stars {
+            color: #ffb703;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .testi-card {
+            background: rgba(10, 10, 15, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            transition: transform 0.3s;
+        }
+
+        .testi-card:hover {
+            transform: scale(1.03);
+            border-color: rgba(0, 210, 255, 0.3);
+        }
+
+        .testi-img-wrapper {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: #000;
+        }
+
+        .testi-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .testi-info {
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .testi-name {
+            font-weight: bold;
+            color: #00d2ff;
+            margin-bottom: 4px;
+        }
+
+        .testi-comment {
+            color: #d1d5db;
+            font-style: italic;
+        }
+
+        /* --- POPUP / MODAL STYLE --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #121218;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            animation: scaleUp 0.25s ease;
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .close-btn:hover { color: #fff; }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .pay-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #1e1e2c;
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .pay-option:hover {
+            border-color: #00d2ff;
+            background-color: #24243a;
+        }
+
+        .pay-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Teks Info QRIS Minta Admin */
+        #qris-area {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px dashed #ef4444;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .qris-text-notice {
+            color: #ff4a4a;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1.5;
+            text-transform: uppercase;
+        }
+
+        footer {
+            color: #d1d5db;
+            font-size: 0.85rem;
+            margin-top: auto;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0,0,0,1);
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-image"></div>
+
+    <div class="container">
+        <header>
+            <h1>MANTA DIGITAL STORE</h1>
+            <p>Dapatkan lisensi & paket premium (INI BUKAN WEB RESMI DEVELOPER YA GUYS INI WEB DARI MEMBER MANTA DENGAN ROLE PT)</p>
+        </header>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <div class="plan-name">FULL UP PERMANENT</div>
+                <div class="price">Rp 60.000 <span>/ Permanent</span></div>
+                <ul class="features-list">
+                    <li>Akses Fitur Pro Lengkap</li>
+                    <li>Update Gratis Selamanya</li>
+                    <li>Sistem Bersih & Teroptimasi</li>
+                    <li>Garansi Fungsi Penuh</li>
+                    <li>Bantuan CS Fast Respon</li>
+                </ul>
+                <button class="cta-btn" onclick="openPayment('FULL UP PERMANENT', '60.000')">Beli Sekarang</button>
+            </div>
+
+            <div class="price-card featured">
+                <div class="badge">Terlaris</div>
+                <div class="plan-name">RESELLER PERMANENT</div>
+                <div class="price">Rp 80.000 <span>/ Permanent</span></div>
+                <ul class="features-list">
+                    <li>Semua Benefit Paket Full Up</li>
+                    <li>Lisensi Resmi Reseller Manta</li>
+                    <li>Hak Jual Kembali Sepuasnya</li>
+                    <li>Akses Grup Komunitas Premium</li>
+                    <li>Mentoring Strategi Penjualan</li>
+                </ul>
+                <button class="cta-btn" onclick="openPayment('RESELLER PERMANENT', '80.000')">Gabung Reseller</button>
+            </div>
+        </div>
+
+        <div class="testi-section">
+           
+            <h2>RATING & TESTIMONI</h2>
+            
+            <div class="rating-stars">⭐⭐⭐⭐ (4/5.0)</div>
+            
+            <div class=>
+                <div class=>
+                    <div class=>
+                        <img src= alt="Testimoni 1">
+                    </div>
+                    <div class="testi-info">
+                        
+                        <div class="testi-name">Buyer @yann.https</div>
+                        <div class="testi-comment">"Transaksi lancar jaya, saldo langsung masuk kilat bos!"</div>
+                    </div>
+                </div>
+
+                <div class=>
+                    <div class=>
+                        <img src= alt="Testimoni 2">
+                    </div>
+                    <div class="testi-info">
+                        <div class="testi-name">Buyer @gsturu</div>
+                        <div class="testi-comment">"Ampuh jir, bugnya mantap gila. Maacih banyak😭"</div>
+                    </div>
+                </div>
+
+                <div class=>
+                    <div class=>
+                        <img src= alt="Testimoni 3">
+                    </div>
+                    <div class="testi-info">
+                        <div class="testi-name">Buyer VIP #3</div>
+                        <div class="testi-comment">"apk aman full update."</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; © ReXX trusted app seller </p>
+        </footer>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePayment()">&times;</span>
+            <h3 id="modalPlanTitle" style="margin-bottom: 5px; color: #fff;">Metode Pembayaran</h3>
+            <p id="modalPlanPrice" style="color: #00d2ff; font-weight: bold; font-size: 1.3rem;"></p>
+            
+            <div class="payment-methods">
+                <a id="danaLink" href="#" target="_blank" class="pay-option">
+                    <span class="pay-name">🔵 DANA</span>
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">Bayar &raquo;</span>
+                </a>
+                
+                <a id="gopayLink" href="#" target="_blank" class="pay-option">
+                    <span class="pay-name">🟢 GOPAY</span>
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">Bayar &raquo;</span>
+                </a>
+
+                <div class="pay-option" style="cursor: pointer;" onclick="toggleQris()">
+                    <span class="pay-name">🟥 QRIS (Minta Kode Admin)</span>
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">Lihat Info &raquo;</span>
+                </div>
+
+                <div id="qris-area">
+                    <div class="qris-text-notice">QRIS SILAHKAN MINTA ADMIN 85974487575 JIKA C1 BERARTI KENON ATAU TIDUR SILAHKAN CHAT TIKTOK @.zikx_</div>
+                    <a id="waConfirmLink" href="#" target="_blank" class="cta-btn" style="background: #ef4444; color: #fff; padding: 10px; font-size: 0.9rem; margin-top: 15px;">Hubungi Admin via WA</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noWa = "85974487575"; // Nomor admin sesuai instruksi lu
+
+        function openPayment(planName, price) {
+            document.getElementById('modalPlanTitle').innerText = planName;
+            document.getElementById('modalPlanPrice').innerText = "Rp " + price;
+            
+            const txtDana = encodeURIComponent(`Halo gan, saya mau pesan paket *${planName}* seharga Rp ${price} lewat *DANA*. Minta nomor akunnya.`);
+            const txtGopay = encodeURIComponent(`Halo gan, saya mau pesan paket *${planName}* seharga Rp ${price} lewat *GOPAY*. Minta nomor akunnya.`);
+            const txtQris = encodeURIComponent(`Halo admin, saya mau ambil paket *${planName}* seharga Rp ${price}. Boleh minta kode QRIS barcodenya?`);
+
+            document.getElementById('danaLink').href = `https://wa.me/85974487575${noWa}?text=${txtDana}`;
+            document.getElementById('gopayLink').href = `https://wa.me/85974487575${noWa}?text=${txtGopay}`;
+            document.getElementById('waConfirmLink').href = `https://wa.me/85974487575${noWa}?text=${txtQris}`;
+
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closePayment() {
+            document.getElementById('paymentModal').style.display = 'none';
+            document.getElementById('qris-area').style.display = 'none';
+        }
+
+        function toggleQris() {
+            const qrisBox = document.getElementById('qris-area');
+            qrisBox.style.display = (qrisBox.style.display === 'block') ? 'none' : 'block';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('paymentModal');
+            if (event.target == modal) {
+                closePayment();
+            }
+        }
+    </script>
+</body>
+</html>
